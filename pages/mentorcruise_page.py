@@ -8,19 +8,12 @@ class MentorCruisePage:
         self.wait = wait
 
     def logo_is_visible(self) -> bool:
-        # simple "try a few options" approach
-        candidates = [
-            (By.CSS_SELECTOR, "img[alt*='MentorCruise' i]"),
-            (By.CSS_SELECTOR, "a[aria-label*='MentorCruise' i]"),
-            (By.CSS_SELECTOR, "header a[href='/']"),
-        ]
-
-        for locator in candidates:
-            try:
-                el = self.wait.until(EC.visibility_of_element_located(locator))
-                if el.is_displayed():
-                    return True
-            except Exception:
-                continue
-
-        return False
+        try:
+            logo = self.wait.until(
+                EC.visibility_of_element_located(
+                    (By.CSS_SELECTOR, "img[alt*='MentorCruise']")
+                )
+            )
+            return logo.is_displayed()
+        except Exception:
+            return False
